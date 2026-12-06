@@ -39,6 +39,8 @@ import {
     transformTask,
 } from './transformers';
 
+import { addonInstallerEnabled, addonTarget, searchAddons, addonVersions, installAddon } from '../services/addonInstaller';
+
 const router = Router();
 
 router.use(requireAuth);
@@ -1470,4 +1472,37 @@ router.put('/servers/:server/settings/docker-image', requireServerAccess('startu
     res.status(204).end();
 });
 
+// Native Modrinth installer; no arbitrary URLs or executable panel extensions.
+const addonBusy = new Set<string>();
+function addonError(res:Response,err:unknown) { res.status(400).json(formatApiError(400,'AddonInstallerError',(err as Error).message || 'Addon request failed.')); }
+router.get('/servers/:server/addons', requireServerAccess('file.create'), async(req:Request,res:Response)=>{
+    try {
+        if(!await addonInstallerEnabled()) { res.json({enabled:false}); return; }
+        if(req.server!.status || req.server!.maintenance_mode) throw new Error('Server is unavailable.');
+        res.json({enabled:true,target:await addonTarget(req.server!)});
+    } catch(err){addonError(res,err);}
+});
+router.get('/servers/:server/addons/search', requireServerAccess('file.create'),async(req:Request,res:Response)=>{
+    try { if(!await addonInstallerEnabled()) throw new Error('Installer disabled.'); res.json(await searchAddons(req.server!,String(req.query.q||''))); }catch(err){addonError(res,err);}
+});
+router.get('/servers/:server/addons/versions', requireServerAccess('file.create'),async(req:Request,res:Response)=>{
+    try { if(!await addonInstallerEnabled()) throw new Error('Installer disabled.'); res.json(await addonVersions(req.server!,String(req.query.project||''))); }catch(err){addonError(res,err);}
+});
+router.post('/servers/:server/addons/install',requireServerAccess('file.create'),async(req:Request,res:Response)=>{
+    const s=req.server!;
+    if(addonBusy.has(s.uuid)){res.status(409).json(formatApiError(409,'AddonBusy','Another installation is running.'));return;}
+    addonBusy.add(s.uuid);
+    try {
+        if(!req.sessionId || !await addonInstallerEnabled()) throw new Error('Installer disabled or session required.');
+        if(s.status || s.maintenance_mode || processManager.getState(s.uuid)!=='offline') throw new Error('Stop the server before installing.');
+        if(Number(s.disk)>0) {
+            const stats=await processManager.getStats(s.id,s.uuid,s.memory);
+            if(stats.disk_bytes+32*1024*1024>Number(s.disk)*1024*1024) throw new Error('Insufficient disk space for installation.');
+        }
+        const result=await installAddon(s,String(req.body?.project||''),String(req.body?.version||''));
+        processManager.invalidateDiskCache(s.uuid);
+        await logActivity({event:'server:file.write',ip:req.ip,actorId:req.user!.id,subjectType:'server',subjectId:s.id,properties:{file:result.directory+'/'+result.filename}});
+        res.json(result);
+    } catch(err){addonError(res,err);} finally {addonBusy.delete(s.uuid);}
+});
 export default router;

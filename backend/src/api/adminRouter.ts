@@ -10,6 +10,8 @@ import { ensureCsrfCookie, requireAdmin, sha256Hex } from '../middleware/auth';
 import { processManager } from '../processes/ServerProcessManager';
 import { gravatarUrl } from './transformers';
 
+import { addonInstallerEnabled, setAddonInstallerEnabled } from '../services/addonInstaller';
+
 const router = Router();
 router.use(requireAdmin);
 
@@ -575,4 +577,17 @@ router.get('/nests', async (req: Request, res: Response) => {
     await renderAdmin(req, res, 'nests', { eggs });
 });
 
+// Native extension catalog (not the Laravel Blueprint runtime).
+router.get('/extensions', async (req: Request, res: Response) => {
+    try { await renderAdmin(req,res,'extensions',{enabled:await addonInstallerEnabled()}); }
+    catch { res.status(500).send('Could not load extension settings.'); }
+});
+router.post('/extensions', async (req: Request,res: Response) => {
+    try {
+        if (!req.sessionId) { res.status(403).send('Interactive administrator session required.'); return; }
+        await setAddonInstallerEnabled(req.body?.enabled === '1');
+        setFlash(res,'success','Extension settings saved.');
+    } catch { setFlash(res,'error','Could not save extension settings.'); }
+    res.redirect('/admin/extensions');
+});
 export default router;
