@@ -1,0 +1,61 @@
+name: Import ptero-js as INSANE_PANEL
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-ptero-js.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-ptero-js
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Import pinned upstream and apply branding
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=ptero-js-insane
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            echo "Branch already exists; refusing to overwrite it."
+            exit 0
+          fi
+          git fetch --no-tags https://github.com/JishnuTheGamer/ptero-js.git cc709604acfd5b5ed2810318d0a42ce4b82b8f77
+          git switch -c "$branch" FETCH_HEAD
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          name = "INSANE_PANEL — Made by Itz_PrinceYT"
+          p = Path("README.md")
+          p.write_text("# INSANE_PANEL — Made by Itz_PrinceYT\n\nCustom-branded edition of [ptero-js](https://github.com/JishnuTheGamer/ptero-js). Original Node.js + Java edition by Jishnu (JTG Studio), based on Pterodactyl Panel. Original MIT license and credits are retained.\n\n" + p.read_text())
+          p = Path("backend/src/config/index.ts")
+          s = p.read_text()
+          assert "appName: process.env.APP_NAME || 'Pterodactyl'" in s
+          p.write_text(s.replace("appName: process.env.APP_NAME || 'Pterodactyl'", "appName: process.env.APP_NAME || 'INSANE_PANEL — Made by Itz_PrinceYT'"))
+          p = Path(".env.example")
+          p.write_text(p.read_text().replace('APP_NAME="Pterodactyl"', 'APP_NAME="' + name + '"'))
+          p = Path("metadata.json")
+          d = json.loads(p.read_text())
+          d["name"] = name
+          p.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
+          p = Path("package.json")
+          d = json.loads(p.read_text())
+          d["name"] = "insane-panel"
+          d["description"] = name + " | Based on ptero-js by JTG Studio"
+          p.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
+          PY
+          git add README.md backend/src/config/index.ts .env.example metadata.json package.json
+          git commit -m 'Brand ptero-js as INSANE_PANEL by Itz_PrinceYT; preserve upstream attribution'
+          git push origin "HEAD:refs/heads/$branch"
