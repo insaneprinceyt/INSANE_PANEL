@@ -1,3 +1,7 @@
+# INSANE_PANEL — Made by Itz_PrinceYT
+
+Custom-branded edition of [ptero-js](https://github.com/JishnuTheGamer/ptero-js). Original Node.js + Java edition by Jishnu (JTG Studio), based on Pterodactyl Panel. Original MIT license and credits are retained.
+
 # ptero-js — Pterodactyl Panel (Node.js + Java Edition)
 
 A fast, lightweight, single-process **Node.js + TypeScript** edition of **Pterodactyl Panel v1.15.2**. Designed for **Docker VPS hosts, non-systemd Linux containers, and low-spec servers** — with zero PHP, Nginx, Redis, or Wings setup required.
