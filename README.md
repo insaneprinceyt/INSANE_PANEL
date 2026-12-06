@@ -1,35 +1,116 @@
-# INSANE_PANEL
+# INSANE_PANEL — Made by Itz_PrinceYT
 
-**INSANE_PANEL** is a branding-only customization of the open-source [Pterodactyl Panel](https://github.com/pterodactyl/panel), based on the upstream **v1.15.2** source tree.
+A fast, lightweight, single-process **Node.js + TypeScript** edition of **Pterodactyl Panel v1.15.2**. Designed for **Docker VPS hosts, non-systemd Linux containers, and low-spec servers** — with zero PHP, Nginx, Redis, or Wings setup required.
 
-## Current status
+> **Based on:** [Pterodactyl Panel v1.15.2](https://pterodactyl.io) ([github.com/pterodactyl/panel](https://github.com/pterodactyl/panel))  
+> **INSANE_PANEL customization:** Made by **Itz_PrinceYT**.
+> **Original ptero-js created by:** **Jishnu (JTG STUDIO 2026)** · [YouTube](https://www.youtube.com/@JishnuTech69) · [Discord](https://discord.gg/VMFTDc3jDQ)
 
-- Full upstream Panel source has been imported into this repository.
-- The initial `tools/brand.py` script was applied during import, replacing selected exact visible labels.
-- The original Pterodactyl application logic, admin UI, server features, and Wings integration are retained.
-- **Branding coverage is not yet fully audited, frontend build has not yet been verified, and the Panel has not been deployed.**
-- Wings is a separate daemon: https://github.com/pterodactyl/wings
+---
 
-## Build validation
+## Key Features
 
-See **Actions → Validate frontend build** for CI validation. A passing frontend build does not validate a production deployment.
+- **Single-Process & Lightweight** — Runs directly with Node.js + Express + WebSocket (`npm start` / PM2). No `systemd`, PHP, Redis, or nested Docker required.
+- **Classic Pterodactyl UI** — Preserves the familiar v1.15.2 Client React Panel (Console, Files, Backups, Schedules, Startup, Users, Account) and AdminLTE Admin Panel.
+- **Auto Java & Tuned Minecraft Performance** — Automatically manages Java **8, 11, 17, 21, 25, and 26**, applies **G1GC + fast-join network flags**, sets balanced `server.properties` defaults, and logs both `container@pterodactyl~` and `container@JTG STUDIO~` console banners.
+- **Unlimited Large File Uploads (`.part` Resumable)** — Uploads large files part-by-part without `413` size limits. Dropped connections keep `.part` files in File Manager so you can resume anytime from the `...` menu (manual cancel cleans up automatically).
+- **Unlimited (`0`) Resource Mode** — Set RAM, CPU, Disk, Backups, Databases, or Allocations to `0` for `Unlimited` (auto-omits `-Xmx` on launch).
+- **SQLite or MySQL/MariaDB** — Works out-of-the-box with zero-config SQLite or scales with MySQL 8+ / MariaDB 10.6+.
 
-## Branding
+---
 
-To reapply the limited display-label substitution:
+## Quick Start
+
+Run the interactive installer on Linux / Docker VPS:
 
 ```bash
-python3 tools/brand.py
+git clone https://github.com/insaneprinceyt/INSANE_PANEL.git
+cd INSANE_PANEL
+bash install.sh
 ```
 
-Review the frontend manually for additional hard-coded branding. Do not globally replace the word "pterodactyl" in URLs, package names, API paths, database identifiers, license text, or daemon configuration: doing so can break compatibility.
+The installer sets up **Node.js 22+**, **Temurin Java 21**, **PM2**, configures SQLite + `.env`, creates your Admin user, and starts the panel.
 
-Set the Laravel application name to `APP_NAME="INSANE_PANEL"` in the private deployment `.env` file. Never commit your `.env` or credentials.
+### Installer Shortcuts
 
-## Deployment
+| Command | Action |
+|---|---|
+| `bash install.sh` | Open interactive menu (Install, Update, Create Admin, Uninstall, Cloudflare PM2) |
+| `bash install.sh cloudflare` | Install `cloudflared` and manage Cloudflare Tunnel via PM2 (Quick or Token) |
+| `bash install.sh status` | Show panel, Node.js, Java, and PM2 status |
+| `bash install.sh start` / `stop` / `restart` | Control the background PM2 service |
+| `bash install.sh version` | Display installed version |
 
-Follow the official v1 Panel installation instructions at https://pterodactyl.io/panel/1.0/getting_started.html and Wings instructions at https://pterodactyl.io/wings/1.0/installing.html on a supported Linux host. Android PRoot is not a compatible Wings Docker host.
+### Manual / Development Run
 
-## Attribution
+```bash
+npm install
+cp .env.example .env
+npx tsx scripts/cli.ts seed
+npm run dev
+```
 
-This repository is derived from Pterodactyl. Retain its original LICENSE, copyright notices, and attribution. INSANE_PANEL is a community customization, not an official Pterodactyl release.
+---
+
+## Supported Software & Java
+
+**Minecraft Software**
+
+| Software | Upstream Source |
+|---|---|
+| **Paper** & **Folia** | PaperMC API (SHA-256 verified) |
+| **Purpur** | PurpurMC API (MD5 verified) |
+| **Vanilla** | Mojang Manifest (SHA-1 verified) |
+| **Fabric** | Fabric Meta API |
+| **Forge** & **NeoForge** | Official `--installServer` |
+| **Spigot** | Official `BuildTools.jar` |
+
+**Java Version Mapping**
+
+| Minecraft Version | Java Runtime |
+|---|---|
+| `1.20.5 – 1.21+` / `26.x` | Java 21 / 25 / 26 |
+| `1.18 – 1.20.4` | Java 17 |
+| `1.17.x` | Java 16+ |
+| `1.8 – 1.16.5` | Java 8 / 11 |
+
+---
+
+## CLI Commands
+
+```bash
+npx tsx scripts/cli.ts migrate                               # Run DB migrations
+npx tsx scripts/cli.ts seed                                  # Seed default nests, eggs & node
+npx tsx scripts/cli.ts create-admin <email> <user> <pass>    # Create or update admin user
+npx tsx scripts/cli.ts java-check                            # List detected Java runtimes
+npx tsx scripts/cli.ts java-install <8|11|17|21|25>          # Download Temurin Java runtime
+npx tsx scripts/cli.ts db-backup                             # Export SQL database backup
+npx tsx scripts/cli.ts db-restore <path-to-sql>              # Restore database backup
+```
+
+---
+
+## Project Structure
+
+```text
+├── backend/     # Express APIs, WebSocket console, SQLite/MySQL DB, Java & file engine
+├── frontend/    # Pterodactyl v1.15.2 React SPA & AdminLTE static assets
+├── scripts/     # Admin, DB, and Java CLI utilities
+├── docs/        # Additional guides (MIGRATION.md, TESTING.md)
+├── server.ts    # Main application entry point
+└── install.sh   # Interactive Linux/VPS installer & updater
+```
+
+More docs: [Migration Guide](docs/MIGRATION.md) · [Testing Guide](docs/TESTING.md)
+
+---
+
+## License & Credits
+
+- INSANE_PANEL branding and customization by **Itz_PrinceYT**.
+- Original upstream: [ptero-js](https://github.com/JishnuTheGamer/ptero-js).
+
+- Licensed under the **[MIT License](LICENSE)**.
+- Built on **[Pterodactyl Panel v1.15.2](https://pterodactyl.io)** (Copyright © 2015–2021 Dane Everitt and contributors).
+- **Node.js + Java Edition** by **Jishnu (JTG STUDIO 2026)** — [YouTube](https://www.youtube.com/@JishnuTech69) · [Discord](https://discord.gg/VMFTDc3jDQ)
+
