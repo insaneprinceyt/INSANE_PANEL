@@ -6,6 +6,7 @@ async function api(base,route='',body){const opts={credentials:'same-origin',hea
 async function render(){const m=location.pathname.match(/^\/server\/([a-zA-Z0-9_-]+)\/?$/);const id=m?.[1]||'';if(id===active)return;active=id;const token=++generation;document.getElementById('insane-addon-panel')?.remove();if(!id)return;
 const base='/api/client/servers/'+encodeURIComponent(id)+'/addons';let status;try{status=await api(base);}catch{return;}if(token!==generation||!status.enabled)return;
 const box=el('section');box.id='insane-addon-panel';box.style.cssText='max-width:1200px;margin:20px auto;padding:20px;background:#253342;color:#e6edf5;border-radius:8px;box-sizing:border-box';
+if(status.unavailable){box.append(el('h2','Mods & Plugins Installer'),el('p',status.unavailable));const footer=document.querySelector('body > footer');if(footer)footer.before(box);else document.body.append(box);return;}
 const title=el('h2',status.target.kind==='mod'?'Mods Installer':'Plugins Installer');title.style.cssText='font-size:20px;margin-bottom:10px';box.append(title,el('p','Modrinth • '+status.target.loader+' • Minecraft '+status.target.version+' · Stop server before installing.'));
 const q=el('input');q.placeholder='Search Modrinth';q.style.cssText='background:#17212c;color:white;border:1px solid #637082;padding:10px;border-radius:5px;margin:10px 8px 10px 0;max-width:90%';
 const msg=el('p');msg.setAttribute('role','status');const results=el('div');

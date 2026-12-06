@@ -1479,7 +1479,8 @@ router.get('/servers/:server/addons', requireServerAccess('file.create'), async(
     try {
         if(!await addonInstallerEnabled()) { res.json({enabled:false}); return; }
         if(req.server!.status || req.server!.maintenance_mode) throw new Error('Server is unavailable.');
-        res.json({enabled:true,target:await addonTarget(req.server!)});
+        try { res.json({enabled:true,target:await addonTarget(req.server!)}); }
+        catch(err) { res.json({enabled:true,unavailable:(err as Error).message}); }
     } catch(err){addonError(res,err);}
 });
 router.get('/servers/:server/addons/search', requireServerAccess('file.create'),async(req:Request,res:Response)=>{

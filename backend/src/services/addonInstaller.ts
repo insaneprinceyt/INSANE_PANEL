@@ -63,7 +63,7 @@ export async function installAddon(server:any, project:string, version:string) {
     if (!versions.some((v:any)=>v.id===version)) throw new Error('Selected version is not compatible with this server.');
     const v = await api('version/'+validId(version));
     if (v.project_id!==project || !v.game_versions?.includes(t.version) || !v.loaders?.includes(t.loader)) throw new Error('Version mismatch.');
-    if (v.dependencies?.some((d:any)=>d.dependency_type==='required')) throw new Error('This version has required dependencies. Install those manually first or choose a standalone version.');
+    if (v.dependencies?.some((d:any)=>d.dependency_type==='required')) throw new Error('This version declares required dependencies. Choose a standalone version or install it and its dependencies manually.');
     const file = v.files?.find((f:any)=>f.primary && /\.jar$/i.test(f.filename)) || v.files?.find((f:any)=>/\.jar$/i.test(f.filename));
     if (!file || !/^[a-zA-Z0-9][a-zA-Z0-9._+ -]{0,180}\.jar$/i.test(file.filename) || !/^[a-f0-9]{128}$/i.test(file.hashes?.sha512 || '') || !Number.isSafeInteger(file.size) || file.size < 1 || file.size > MAX) throw new Error('Invalid or oversized JAR.');
     const url = new URL(file.url);
