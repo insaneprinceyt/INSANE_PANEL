@@ -59,7 +59,7 @@ const secrets = loadOrGenerateSecrets();
 
 export const config = {
     rootDir: ROOT_DIR,
-    appName: process.env.APP_NAME || 'Pterodactyl',
+    appName: process.env.APP_NAME || 'INSANE_PANEL',
     appVersion: process.env.APP_VERSION || '1.15.2-node',
     appUrl: (process.env.APP_URL || `http://localhost:${process.env.PORT || 3000}`).replace(/\/+$/, ''),
     port: Number(process.env.PORT || 3000),
