@@ -1,47 +1,33 @@
 {
   "compilerOptions": {
-    "target": "es2015",
-    "module": "es2020",
-    "jsx": "react-jsx",
-    "moduleResolution": "node",
+    "target": "ES2022",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "module": "ESNext",
+    "types": ["node"],
     "lib": [
-      "es2015",
-      "dom"
+      "ES2022"
     ],
-    "strict": true,
-    "noEmit": true,
-    "sourceMap": true,
-    "noImplicitReturns": true,
     "skipLibCheck": true,
-    "skipDefaultLibCheck": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "baseUrl": ".",
-    "verbatimModuleSyntax": false,
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "allowJs": true,
     "paths": {
       "@/*": [
-        "./resources/scripts/*"
-      ],
-      "@definitions/*": [
-        "./resources/scripts/api/definitions/*"
-      ],
-      "@feature/*": [
-        "./resources/scripts/components/server/features/*"
+        "./*"
       ]
     },
-    "plugins": [
-      {
-        "name": "typescript-plugin-tw-template"
-      }
-    ],
-    "typeRoots": [
-      "node_modules/@types"
-    ]
+    "allowImportingTsExtensions": true,
+    "noEmit": true
   },
-  "include": [
-    "./resources/scripts/**/*"
-  ],
   "exclude": [
-    "/node_modules/"
+    "dist",
+    "frontend",
+    "node_modules",
+    ".aistudio",
+    ".jtgstudio",
+    "runtime",
+    "storage"
   ]
 }
