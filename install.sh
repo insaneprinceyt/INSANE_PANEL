@@ -2,14 +2,14 @@
 set -euo pipefail
 
 # ==============================================================================
-# ptero-js — Pterodactyl Panel v1.15.2 (Node.js + Java Edition)
+# INSANE_PANEL — Made by Itz_PrinceYT (Node.js + Java Edition)
 # Made by Jishnu (JTG STUDIO 2026)
 # GitHub: https://github.com/JishnuTheGamer/ptero-js
 # ==============================================================================
 
-GITHUB_REPO_URL="https://github.com/JishnuTheGamer/ptero-js"
-GITHUB_GIT_URL="https://github.com/JishnuTheGamer/ptero-js.git"
-GITHUB_RAW_BASE="https://raw.githubusercontent.com/JishnuTheGamer/ptero-js"
+GITHUB_REPO_URL="https://github.com/insaneprinceyt/INSANE_PANEL"
+GITHUB_GIT_URL="https://github.com/insaneprinceyt/INSANE_PANEL.git"
+GITHUB_RAW_BASE="https://raw.githubusercontent.com/insaneprinceyt/INSANE_PANEL"
 
 PANEL_VERSION="1.15.2"
 PINNED_NODE_VERSION="22.20.0"
