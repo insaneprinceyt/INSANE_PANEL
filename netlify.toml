@@ -1,0 +1,7 @@
+[build]
+command = "node demo/build.cjs"
+publish = "demo-dist"
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
