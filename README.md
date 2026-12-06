@@ -1,9 +1,10 @@
-# ptero-js — Pterodactyl Panel (Node.js + Java Edition)
+# INSANE_PANEL — Made by Itz_PrinceYT
 
 A fast, lightweight, single-process **Node.js + TypeScript** edition of **Pterodactyl Panel v1.15.2**. Designed for **Docker VPS hosts, non-systemd Linux containers, and low-spec servers** — with zero PHP, Nginx, Redis, or Wings setup required.
 
 > **Based on:** [Pterodactyl Panel v1.15.2](https://pterodactyl.io) ([github.com/pterodactyl/panel](https://github.com/pterodactyl/panel))  
-> **Created by:** **Jishnu (JTG STUDIO 2026)** · [YouTube](https://www.youtube.com/@JishnuTech69) · [Discord](https://discord.gg/VMFTDc3jDQ)
+> **INSANE_PANEL customization:** Made by **Itz_PrinceYT**.
+> **Original ptero-js created by:** **Jishnu (JTG STUDIO 2026)** · [YouTube](https://www.youtube.com/@JishnuTech69) · [Discord](https://discord.gg/VMFTDc3jDQ)
 
 ---
 
@@ -23,8 +24,8 @@ A fast, lightweight, single-process **Node.js + TypeScript** edition of **Pterod
 Run the interactive installer on Linux / Docker VPS:
 
 ```bash
-git clone https://github.com/JishnuTheGamer/ptero-js
-cd ptero-js
+git clone https://github.com/insaneprinceyt/INSANE_PANEL.git
+cd INSANE_PANEL
 bash install.sh
 ```
 
@@ -105,6 +106,9 @@ More docs: [Migration Guide](docs/MIGRATION.md) · [Testing Guide](docs/TESTING.
 ---
 
 ## License & Credits
+
+- INSANE_PANEL branding and customization by **Itz_PrinceYT**.
+- Original upstream: [ptero-js](https://github.com/JishnuTheGamer/ptero-js).
 
 - Licensed under the **[MIT License](LICENSE)**.
 - Built on **[Pterodactyl Panel v1.15.2](https://pterodactyl.io)** (Copyright © 2015–2021 Dane Everitt and contributors).
