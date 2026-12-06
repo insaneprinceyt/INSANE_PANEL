@@ -1,8 +1,8 @@
 {
-  "name": "pterodactyl-panel-nodejs",
+  "name": "insane-panel",
   "private": true,
   "version": "1.15.2",
-  "description": "Pterodactyl Panel v1.15.2 Node.js + Java Edition by Jishnu (JTG Studio)",
+  "description": "INSANE_PANEL made by Itz_PrinceYT, based on ptero-js by Jishnu (JTG Studio) and Pterodactyl v1.15.2",
   "license": "MIT",
   "type": "module",
   "scripts": {
