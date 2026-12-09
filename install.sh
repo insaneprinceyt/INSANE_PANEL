@@ -1227,9 +1227,9 @@ render_main_menu() {
     fi
 
     printf "%s╔══════════════════════════════════════════════════════════════╗%s\n" "${C_CYAN}" "${C_RESET}"
-    print_ansi_box_line "    ${C_WHITE}INSANE_PANEL${C_RESET}  ${C_DIM}•  Pterodactyl v${PANEL_VERSION} (Node.js + Java)${C_RESET}"
+    print_ansi_box_line "    ${C_WHITE}INSANE_PANEL${C_RESET}  ${C_DIM}•  v${PANEL_VERSION} (Node.js + Java)${C_RESET}"
     print_ansi_box_line "    ${C_DIM}Made by Itz_PrinceYT • Docker/Lightweight VPS${C_RESET}"
-    print_ansi_box_line "    ${C_DIM}Based on ptero-js by Jishnu (JTG Studio) • MIT${C_RESET}"
+    print_ansi_box_line "    ${C_DIM}Open source (MIT) • Upstream credits in source and LICENSE${C_RESET}"
     printf "%s╠══════════════════════════════════════════════════════════════╣%s\n" "${C_CYAN}" "${C_RESET}"
     print_ansi_box_line "  ${C_BOLD}Panel :${C_RESET} ${panel_badge}"
     print_ansi_box_line "  ${C_BOLD}Node  :${C_RESET} ${node_badge}  ${C_BOLD}Java:${C_RESET} ${java_badge}  ${C_BOLD}PM2:${C_RESET} ${pm2_badge}"
@@ -1251,27 +1251,44 @@ render_main_menu() {
     print_ansi_box_line "   ${C_CYAN}[5]${C_RESET}  ${C_WHITE}Cloudflare PM2${C_RESET}"
     print_ansi_box_line "        ${C_DIM}Setup cloudflared tunnel under PM2 (Quick or Token)${C_RESET}"
     print_ansi_box_line ""
+    print_ansi_box_line "   ${C_GREEN}[6]${C_RESET}  ${C_WHITE}Extensions & Minecraft Add-ons${C_RESET}"
+    print_ansi_box_line "        ${C_DIM}Modrinth, custom JARs and Blueprint compatibility${C_RESET}"
+    print_ansi_box_line ""
     print_ansi_box_line "   ${C_DIM}[0]${C_RESET}  Exit"
     printf "%s╚══════════════════════════════════════════════════════════════╝%s\n\n" "${C_CYAN}" "${C_RESET}"
+}
+
+action_extensions_info() {
+    print_section_header "6) INSANE_PANEL — Extensions & Add-ons"
+    printf 'Panel URL: http://localhost:%s/admin/extensions\n' "$(get_env_port)"
+    printf '\n%s\n' \
+        "Admin > Extensions: enable the bundled Modrinth installer." \
+        "Server console: search and install compatible Minecraft mods or plugins." \
+        "Server Files: upload trusted JARs to mods/ (mod loader) or plugins/ (plugin server)." \
+        "Stop the Minecraft server before changing JARs; restart after installation." \
+        "Blueprint: inspect .blueprint packages in Admin > Extensions." \
+        "Official PHP/Laravel Blueprint packages need a native Node.js port; not installed here." \
+        "Only use trusted add-ons on an isolated host; JARs execute code."
 }
 
 main_menu_loop() {
     local choice=""
     while true; do
         render_main_menu
-        read -r -p "${C_BOLD}${C_YELLOW}Select an option [0-5]: ${C_RESET}" choice
+        read -r -p "${C_BOLD}${C_YELLOW}Select an option [0-6]: ${C_RESET}" choice
         case "$choice" in
             1) action_install || true; pause_prompt ;;
             2) action_update || true; pause_prompt ;;
             3) action_create_admin || true; pause_prompt ;;
             4) action_uninstall "false" || true; pause_prompt ;;
             5) action_cloudflare_pm2 || true; pause_prompt ;;
+            6) action_extensions_info; pause_prompt ;;
             0|q|Q|exit)
                 printf "%sGoodbye!%s\n" "${C_CYAN}" "${C_RESET}"
                 exit 0
                 ;;
             *)
-                err "Invalid choice '${choice}'. Enter 1, 2, 3, 4, 5, or 0."
+                err "Invalid choice '${choice}'. Enter 1, 2, 3, 4, 5, 6, or 0."
                 sleep 1
                 ;;
         esac
@@ -1290,6 +1307,7 @@ case "${1:-}" in
     install)    action_install ;;
     update)     action_update ;;
     admin)      action_create_admin ;;
+    extensions) action_extensions_info ;;
     cloudflare) action_cloudflare_pm2 "${2:-}" "${3:-}" ;;
     uninstall)
         if [[ "${2:-}" == "--purge" ]]; then
@@ -1319,7 +1337,7 @@ case "${1:-}" in
     restart)   export_runtime_path; "$(find_pm2_bin)" restart "$PM2_APP_NAME" && ok "Restarted." ;;
     version)   get_local_version ;;
     *)
-        echo "Usage: bash install.sh [menu|install|update|admin|cloudflare|uninstall [--purge]|status|start|stop|restart|version]"
+        echo "Usage: bash install.sh [menu|install|update|admin|extensions|cloudflare|uninstall [--purge]|status|start|stop|restart|version]"
         exit 1
         ;;
 esac
