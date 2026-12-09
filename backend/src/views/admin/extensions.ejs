@@ -5,5 +5,15 @@
 <div class="alert alert-warning">Only enable for trusted server owners on an isolated host. Minecraft JARs execute code; checksums do not guarantee safety. This Node.js panel does not provide Docker isolation by itself.</div>
 <form method="POST" action="/admin/extensions"><input type="hidden" name="_token" value="<%= csrfToken %>"><input type="hidden" name="enabled" value="<%= enabled ? '0' : '1' %>"><button class="btn btn-primary" type="submit"><%= enabled ? 'Disable extension' : 'Install / enable extension' %></button></form>
 </div></div>
-<div class="box"><div class="box-header"><h3 class="box-title">Blueprint compatibility</h3></div><div class="box-body"><p>Official .blueprint packages require the PHP/Laravel Pterodactyl runtime. They cannot be installed on INSANE_PANEL Node.js. This native manager enables bundled modules only; arbitrary extension scripts are not executed.</p></div></div>
+<div class="box box-info">
+<div class="box-header with-border"><h3 class="box-title">Blueprint package inspector</h3></div>
+<div class="box-body">
+<p>Select a real <code>.blueprint</code> package to examine its ZIP directory. This runs locally in your browser; no package is uploaded, extracted, installed or executed.</p>
+<div class="alert alert-warning">Official Blueprint is a PHP/Laravel panel extension framework, not a Minecraft mod loader. Its packages require a native Node.js port before they can run here. An archive listing is not a security or compatibility certification.</div>
+<div class="form-group"><label for="blueprint-package">Blueprint package (max 32 MiB)</label><input type="file" id="blueprint-package" accept=".blueprint" class="form-control"></div>
+<button type="button" id="blueprint-inspect" class="btn btn-info">Inspect .blueprint</button>
+<pre id="blueprint-report" aria-live="polite" style="margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;">No package inspected.</pre>
+<p><a href="https://blueprint.zip/docs/configs/confyml" target="_blank" rel="noopener noreferrer">Official Blueprint package format</a></p>
+</div></div>
+<script src="/js/insane-blueprint-inspector.js" defer></script>
 <%- include('partials/footer') %>
