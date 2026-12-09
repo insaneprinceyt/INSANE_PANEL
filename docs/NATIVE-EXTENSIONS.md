@@ -1,3 +1,6 @@
 # Native extensions
 Admin > Extensions enables/disables the bundled Modrinth installer (disabled initially).
 Server console displays Mods or Plugins depending on the egg software, after the administrator enables it. Exact Minecraft version is required in Startup. The server must be stopped. Owner or subuser with file.create permission may install. Downloads are restricted to Modrinth CDN, SHA-512 verified, up to 32 MiB, and never overwrite existing files. Required dependencies are not installed automatically; dependent versions are currently rejected. Restart manually to load JARs. This is not official Blueprint compatibility: PHP/Laravel packages cannot run on this Node.js edition. Only enable for trusted server owners in an isolated host environment. No demo or Netlify configuration.
+
+## Blueprint package inspection
+Admin > Extensions > Blueprint package inspector reads the ZIP central directory of selected `.blueprint` files in the browser, up to 32 MiB and 5,000 entries. It checks for a root `conf.yml` listing and reports PHP, shell and UI component paths. It does not decompress entries, parse metadata, upload files, verify package integrity or install any code. Native ports of actual extensions are required for this Node.js runtime. Minecraft mods and plugins remain separate from panel extensions.
