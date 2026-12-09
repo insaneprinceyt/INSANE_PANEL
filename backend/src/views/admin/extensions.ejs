@@ -5,6 +5,13 @@
 <div class="alert alert-warning">Only enable for trusted server owners on an isolated host. Minecraft JARs execute code; checksums do not guarantee safety. This Node.js panel does not provide Docker isolation by itself.</div>
 <form method="POST" action="/admin/extensions"><input type="hidden" name="_token" value="<%= csrfToken %>"><input type="hidden" name="enabled" value="<%= enabled ? '0' : '1' %>"><button class="btn btn-primary" type="submit"><%= enabled ? 'Disable extension' : 'Install / enable extension' %></button></form>
 </div></div>
+<div class="box box-success">
+<div class="box-header with-border"><h3 class="box-title">Custom Minecraft add-ons (.jar)</h3></div>
+<div class="box-body">
+<p>Use the existing server file manager to install a compatible third-party JAR not listed in Modrinth.</p>
+<ol><li>Choose your Minecraft server and stop it.</li><li>Open its Files section and create or open the appropriate folder: <code>mods/</code> for a compatible mod loader, or <code>plugins/</code> for a compatible plugin server.</li><li>Upload the trusted <code>.jar</code> with the file manager, including any required compatible dependencies.</li><li>Start the server and review the console for errors.</li></ol>
+<p class="text-muted">This uses your existing server file permissions. It is not an installer for .blueprint files. Do not upload unknown JARs; they run code on the host.</p>
+</div></div>
 <div class="box box-info">
 <div class="box-header with-border"><h3 class="box-title">Blueprint package inspector</h3></div>
 <div class="box-body">
