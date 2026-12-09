@@ -3,7 +3,7 @@ set -euo pipefail
 
 # ==============================================================================
 # INSANE_PANEL — Made by Itz_PrinceYT (Node.js + Java Edition)
-# Made by Jishnu (JTG STUDIO 2026)
+# Upstream Node.js edition by Jishnu (JTG STUDIO 2026)
 # GitHub: https://github.com/JishnuTheGamer/ptero-js
 # ==============================================================================
 
@@ -44,7 +44,7 @@ else
     C_RESET="" C_BOLD="" C_DIM="" C_CYAN="" C_BLUE="" C_GREEN="" C_YELLOW="" C_RED="" C_WHITE=""
 fi
 
-log()  { printf "%s[ptero-js]%s %s\n" "${C_CYAN}" "${C_RESET}" "$*"; }
+log()  { printf "%s[INSANE_PANEL]%s %s\n" "${C_CYAN}" "${C_RESET}" "$*"; }
 ok()   { printf "%s[  OK  ]%s %s\n" "${C_GREEN}" "${C_RESET}" "$*"; }
 warn() { printf "%s[ WARN ]%s %s\n" "${C_YELLOW}" "${C_RESET}" "$*" >&2; }
 err()  { printf "%s[ERROR ]%s %s\n" "${C_RED}" "${C_RESET}" "$*" >&2; }
@@ -52,7 +52,7 @@ step() { printf "\n%s==> %s%s\n" "${C_BLUE}" "$*" "${C_RESET}"; }
 
 pause_prompt() {
     if [[ -t 0 ]]; then
-        printf "\n%sPress Enter to return to the ptero-js main menu...%s" "${C_DIM}" "${C_RESET}"
+        printf "\n%sPress Enter to return to the INSANE_PANEL main menu...%s" "${C_DIM}" "${C_RESET}"
         read -r _
     fi
 }
@@ -623,7 +623,7 @@ prompt_admin_credentials() {
 # ------------------------------------------------------------------------------
 action_install() {
     clear_screen_safe
-    print_section_header "1) PANEL INSTALL — ptero-js Setup Wizard"
+    print_section_header "1) PANEL INSTALL — INSANE_PANEL Setup Wizard"
 
     local panel_port=""
     prompt_port panel_port 80
@@ -678,7 +678,7 @@ action_install() {
     local ip_addr
     ip_addr="$(curl -fsS --max-time 3 https://api.ipify.org 2>/dev/null || hostname -I 2>/dev/null | awk '{print $1}' || echo '127.0.0.1')"
     printf "\n%s╔══════════════════════════════════════════════════════════════╗%s\n" "${C_GREEN}" "${C_RESET}"
-    printf "%s║%s  %sptero-js Installation Complete!%s                              %s║%s\n" "${C_GREEN}" "${C_RESET}" "${C_WHITE}" "${C_RESET}" "${C_GREEN}" "${C_RESET}"
+    printf "%s║%s  %sINSANE_PANEL Installation Complete!%s                              %s║%s\n" "${C_GREEN}" "${C_RESET}" "${C_WHITE}" "${C_RESET}" "${C_GREEN}" "${C_RESET}"
     printf "%s╠══════════════════════════════════════════════════════════════╣%s\n" "${C_GREEN}" "${C_RESET}"
     printf "%s║%s  Panel URL    : http://%-37s %s║%s\n" "${C_GREEN}" "${C_RESET}" "${ip_addr}:${panel_port}" "${C_GREEN}" "${C_RESET}"
     printf "%s║%s  Admin Login  : %-44s %s║%s\n" "${C_GREEN}" "${C_RESET}" "${INPUT_ADMIN_USERNAME} / ${INPUT_ADMIN_EMAIL}" "${C_GREEN}" "${C_RESET}"
@@ -804,7 +804,7 @@ action_update() {
 # ------------------------------------------------------------------------------
 action_create_admin() {
     clear_screen_safe
-    print_section_header "3) CREATE ADMIN USER — ptero-js"
+    print_section_header "3) CREATE ADMIN USER — INSANE_PANEL"
 
     if [[ ! -d "$APP_DIR" || ! -f "${APP_DIR}/scripts/cli.ts" ]]; then
         err "Panel installation not found at ${APP_DIR}. Run Option 1 (Panel Install) first."
@@ -839,7 +839,7 @@ action_uninstall() {
         printf "  • All local databases, backups, runtimes, and server files inside it\n\n"
 
         local confirm_word=""
-        read -r -p "${C_RED}Type YES to permanently remove ptero-js from this VPS: ${C_RESET}" confirm_word
+        read -r -p "${C_RED}Type YES to permanently remove INSANE_PANEL from this VPS: ${C_RESET}" confirm_word
         if [[ "$confirm_word" != "YES" ]]; then
             warn "Uninstall cancelled."
             return 0
@@ -875,7 +875,7 @@ action_uninstall() {
         return 1
     fi
 
-    ok "ptero-js has been completely uninstalled."
+    ok "INSANE_PANEL has been completely uninstalled."
     exit 0
 }
 
@@ -1162,7 +1162,7 @@ action_cloudflare_pm2() {
 }
 
 # ------------------------------------------------------------------------------
-# Bold ptero-js Main Menu UI
+# INSANE_PANEL Main Menu UI
 # ------------------------------------------------------------------------------
 clear_screen_safe() {
     if [[ -t 1 ]]; then
@@ -1227,8 +1227,9 @@ render_main_menu() {
     fi
 
     printf "%s╔══════════════════════════════════════════════════════════════╗%s\n" "${C_CYAN}" "${C_RESET}"
-    print_ansi_box_line "    ${C_WHITE}PTERO-JS${C_RESET}  ${C_DIM}•  Pterodactyl v${PANEL_VERSION} (Node.js + Java)${C_RESET}"
-    print_ansi_box_line "    ${C_DIM}Made by Jishnu (JTG STUDIO 2026) • Docker/Lightweight VPS${C_RESET}"
+    print_ansi_box_line "    ${C_WHITE}INSANE_PANEL${C_RESET}  ${C_DIM}•  Pterodactyl v${PANEL_VERSION} (Node.js + Java)${C_RESET}"
+    print_ansi_box_line "    ${C_DIM}Made by Itz_PrinceYT • Docker/Lightweight VPS${C_RESET}"
+    print_ansi_box_line "    ${C_DIM}Based on ptero-js by Jishnu (JTG Studio) • MIT${C_RESET}"
     printf "%s╠══════════════════════════════════════════════════════════════╣%s\n" "${C_CYAN}" "${C_RESET}"
     print_ansi_box_line "  ${C_BOLD}Panel :${C_RESET} ${panel_badge}"
     print_ansi_box_line "  ${C_BOLD}Node  :${C_RESET} ${node_badge}  ${C_BOLD}Java:${C_RESET} ${java_badge}  ${C_BOLD}PM2:${C_RESET} ${pm2_badge}"
@@ -1245,7 +1246,7 @@ render_main_menu() {
     print_ansi_box_line "        ${C_DIM}Create or update an Administrator login account${C_RESET}"
     print_ansi_box_line ""
     print_ansi_box_line "   ${C_RED}[4]${C_RESET}  ${C_WHITE}Uninstall${C_RESET}"
-    print_ansi_box_line "        ${C_DIM}Stop PM2 and completely remove ptero-js from VPS${C_RESET}"
+    print_ansi_box_line "        ${C_DIM}Stop PM2 and completely remove INSANE_PANEL from VPS${C_RESET}"
     print_ansi_box_line ""
     print_ansi_box_line "   ${C_CYAN}[5]${C_RESET}  ${C_WHITE}Cloudflare PM2${C_RESET}"
     print_ansi_box_line "        ${C_DIM}Setup cloudflared tunnel under PM2 (Quick or Token)${C_RESET}"
@@ -1299,7 +1300,7 @@ case "${1:-}" in
         ;;
     status)
         export_runtime_path
-        echo "=== ptero-js Panel Status ==="
+        echo "=== INSANE_PANEL Status ==="
         echo "Version : $(get_local_version)"
         echo "App Dir : ${APP_DIR}"
         echo "Port    : $(get_env_port)"
